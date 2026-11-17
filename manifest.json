@@ -1,0 +1,15 @@
+{
+  "name": "Filler Blocker",
+  "description": "Blocks Filler Episodes",
+  "version": "1.0",
+  "manifest_version": 3,
+  "name": "Filler Blocker",
+  "background": {
+    "service_worker": "fillerSearch.js"
+  },
+  "permissions": ["scripting", "tabs", "offscreen"],
+  "host_permissions": ["https://*/*"],
+  "action": {
+    "default_popup": "blockerUI.html"
+  }
+}
