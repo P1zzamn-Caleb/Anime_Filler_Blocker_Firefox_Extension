@@ -83,6 +83,11 @@ async function getCrunchyrollData(tabId) {
     
   } catch (err) {
     console.log("Could not read tab:", err);
+  } finally {
+    // Always closes the offscreen document right after getting the response
+    if (await chrome.offscreen.hasDocument()) {
+      await chrome.offscreen.closeDocument();
+    }
   }
 
   //returns null if the tab could not be read
@@ -99,9 +104,9 @@ async function fillerSearch(episodeNumber, seriesName, episodeName){
     const mainURL="https://www.animefillerlist.com/shows";
     let episodeType = "";
     let response;
-    const mainRes = await fetch(mainURL);
-    if (!mainRes.ok) throw new Error(`Main page error: ${mainRes.status}`);
-    const mainHtml = await mainRes.text();
+    const SeriesRes = await fetch(mainURL);
+    if (!SeriesRes.ok) throw new Error(`Main page error: ${SeriesRes.status}`);
+    const seriesHtml = await SeriesRes.text();
     
     if(seriesName == null){ return episodeType; }
 
@@ -109,15 +114,32 @@ async function fillerSearch(episodeNumber, seriesName, episodeName){
         response = await chrome.runtime.sendMessage({
             target: "offscreen",
             action: "extractLink",
-            html: mainHtml,
+            html: seriesHtml,
             linkText: seriesName,
             baseUrl: mainURL
         });
 
+        if(response != null){
+            const episodesRes = await fetch(response.url);
+            if (!episodesRes.ok) throw new Error(`Episode page error: ${SeriesRes.status}`);
+            const episodesHtml = await episodesRes.text();
+
+            console.log("episodesHtml", episodesHtml);
+
+           episodeType = await chrome.runtime.sendMessage({
+              target: "offscreen",
+              action: "getEpisodeType",
+              html: episodesHtml,
+              linkText: episodeNumber.toString(),
+              baseUrl: response.url
+           })
+        }
+        console.log("EpisodeType: ", episodeType)
     }
-    console.log("response: ", response);
 
     
 
-    return response;
+    
+
+    return episodeType;
 }
