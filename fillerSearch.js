@@ -83,11 +83,6 @@ async function getCrunchyrollData(tabId) {
     
   } catch (err) {
     console.log("Could not read tab:", err);
-  } finally {
-    // Always closes the offscreen document right after getting the response
-    if (await chrome.offscreen.hasDocument()) {
-      await chrome.offscreen.closeDocument();
-    }
   }
 
   //returns null if the tab could not be read
@@ -102,7 +97,7 @@ async function getCrunchyrollData(tabId) {
 async function fillerSearch(episodeNumber, seriesName, episodeName){
   await ensureOffscreen();
     const mainURL="https://www.animefillerlist.com/shows";
-    let episodeType = "";
+    let episodeType;
     let response;
     const SeriesRes = await fetch(mainURL);
     if (!SeriesRes.ok) throw new Error(`Main page error: ${SeriesRes.status}`);
@@ -119,22 +114,21 @@ async function fillerSearch(episodeNumber, seriesName, episodeName){
             baseUrl: mainURL
         });
 
-        if(response != null){
+
+        if(response != null && response.url != null){
             const episodesRes = await fetch(response.url);
             if (!episodesRes.ok) throw new Error(`Episode page error: ${SeriesRes.status}`);
             const episodesHtml = await episodesRes.text();
 
-            console.log("episodesHtml", episodesHtml);
-
-           episodeType = await chrome.runtime.sendMessage({
+            episodeType = await chrome.runtime.sendMessage({
               target: "offscreen",
               action: "getEpisodeType",
               html: episodesHtml,
               linkText: episodeNumber.toString(),
               baseUrl: response.url
-           })
+           });
         }
-        console.log("EpisodeType: ", episodeType)
+        console.log("EpisodeType: ", episodeType);
     }
 
     

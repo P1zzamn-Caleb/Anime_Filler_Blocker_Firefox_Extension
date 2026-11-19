@@ -11,8 +11,15 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 
   if(message.action == "getEpisodeType"){
-    const episodeType = getEpisodeType(message);
-    sendResponse(episodeType);
+    Promise.resolve()
+      .then(() => getEpisodeType(message))
+      .then((episodeType) => sendResponse(episodeType))
+      .catch((err) => {
+        console.log("Could not get episode type Error: ", err);
+        sendResponse("Could not get episode type Error: ", err);
+    });
+
+    return true; //so that chrome does not close the port before getting the data
   }
 
 
@@ -20,8 +27,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 // Link extractor
 function extractLink(message){
-  const parser = new DOMParser();
-    const doc = parser.parseFromString(message.html, "text/html");
+  //removes potential error causing html lines such as onclick=
+  const safeHtml = message.html.replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi, '');
+  const doc = new DOMParser().parseFromString(safeHtml, "text/html");
+
     const allLinks = Array.from(doc.querySelectorAll("a"));
     const targetText = message.linkText.trim().toLowerCase();
 
@@ -44,30 +53,52 @@ function extractLink(message){
     return fullUrl;
 }
 
-function getEpisodeType(message){
+async function getEpisodeType(message){
   let episodeType = null;
-  const parser = new DOMParser();
-    const doc = parser.parseFromString(message.html, "text/html");
-    const allEpisodes = Array.from(doc.querySelectorAll("a"));
+  //removes potential error causing html lines such as onclick=
+  const safeHtml = message.html.replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi, '');
+  const doc = new DOMParser().parseFromString(safeHtml, "text/html");
+
+    console.log("doc: ", doc);
+    const allEpisodes = Array.from(doc.querySelectorAll("#Condensed span.Episodes a"));
     const targetText = message.linkText.trim().toLowerCase();
+    const targetNum = Number(targetText);
 
     
     try{
       console.log("In Get EpisodeType try");
-    let episode = allEpisodes.find(
-      (a) => a.textContent.trim() === targetText
-    );
-    console.log("getEpisode after find");
+      let episode = allEpisodes.find(
+        (a) => a.textContent.trim() === targetText
+      );
 
-    console.log("Episode: ", episode);
+      if(episode === undefined){
+        const dashElements = allEpisodes.filter(
+          (a) => a.textContent.trim().includes("-")
+        );
 
-    const episodeParent = episode?.parentElement;
-    episodeType = episodeParent?.textContent.trim();
+        for(element of dashElements){
+            const numbers = element.textContent.trim().match(/(\d+)/g);
+            if(numbers.length>=2 && numbers[0] <= targetNum &&  numbers[1].toString() >= targetNum){
+              episode = element;
+              console.log("found: ", element);
+              break;
+            }
+        }
 
-  } catch(error){
-    console.log("getEpisodeType error");
-    throw error;
-  }
+      }
+
+      
+      const episodeParent = episode?.parentElement?.parentElement;
+
+      episodeType = episodeParent
+        ?.querySelector("span.Label")
+        ?.textContent.replace("Episodes:", "")
+        .trim();
+
+    } catch(error){
+      console.log("getEpisodeType error");
+      throw error;
+    }
     
 
     return episodeType;
