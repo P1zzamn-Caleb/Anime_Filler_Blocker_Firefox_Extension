@@ -104,23 +104,4 @@ async function getEpisodeType(message){
     return episodeType;
 }
 
-// Helper to ensure the hidden offscreen document is ready
-async function ensureOffscreen() {
-  console.log("in ensureOffscreen");
-  if (!(await chrome.offscreen.hasDocument())) {
-    console.log("begin if ensureOffscreen");
-    try {
-    await chrome.offscreen.createDocument({
-      url: "offscreen.html",
-      reasons: ["DOM_PARSER"],
-      justification: "Parse fetched HTML silently without opening visible tabs"
-    });
-  }catch(error){
-    console.log("Error: ", error);
-    throw error;
-    
-  }
-    console.log("end if ensureOffscreen");
-  }
-  console.log("out of ensureOffscreen");
-}
+

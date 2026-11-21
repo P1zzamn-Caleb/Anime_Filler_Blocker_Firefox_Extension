@@ -11,5 +11,18 @@
   "host_permissions": ["https://*/*"],
   "action": {
     "default_popup": "blockerUI.html"
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*"],
+      "js": ["fillerBlock.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["blockerPopup.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
 }

@@ -1,19 +1,43 @@
 body {
-    font-family: Arial, sans-serif;
-    width: 200px;
-    text-align: center;
-    margin: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+     background: black;
 }
 
-button {
-    background: #007bff;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    cursor: pointer;
-    margin-top: 10px;
+.popup{
+  background-color: black;
+  opacity: 0;
+  position: fixed;
+
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+
+  transition: all 0.3s ease-in-out;
+  z-index: -1;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-button:hover{
-    background: #0056b3;
+.popup.open {
+  opacity: 1;
+  z-index: 999;
+}
+
+#ext-popup-frame {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 420px !important;
+  height: 320px !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35) !important;
+  z-index: 2147483647 !important;
+  background: #fff !important;
 }

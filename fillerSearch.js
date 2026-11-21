@@ -1,5 +1,3 @@
-importScripts("offscreen.js")
-
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   if (changeInfo.status === "complete" && tab.url && tab.url.startsWith("https://www.crunchyroll.com/watch/")) {
     console.log("[BEEP BEEP]")
@@ -17,6 +15,22 @@ async function fillerBlock(tabId) {
   console.log("Searching for series:", seriesName);
   const isFiller = await fillerSearch(episodeNumber, seriesName, episodeName);
   console.log("Is filler?", isFiller);
+
+  if(isFiller.trim() == "Filler"){
+    const blockerOpened = await showIframePopup(tabId);
+
+    console.log("isSent?", blockerOpened);
+  }
+
+  return true;
+}
+
+async function showIframePopup(tabId) {
+  return chrome.tabs.sendMessage(tabId, {
+      target: "fillerBlock",
+      action: "openWarning",
+      data: "Crunchyroll Filler Warning Popup"
+  });
 }
 
 //gets data required from crunchyroll to compare if the episode is filler or not
@@ -136,4 +150,25 @@ async function fillerSearch(episodeNumber, seriesName, episodeName){
     
 
     return episodeType;
+}
+
+// Helper to ensure the hidden offscreen document is ready
+async function ensureOffscreen() {
+  console.log("in ensureOffscreen");
+  if (!(await chrome.offscreen.hasDocument())) {
+    console.log("begin if ensureOffscreen");
+    try {
+    await chrome.offscreen.createDocument({
+      url: "offscreen.html",
+      reasons: ["DOM_PARSER"],
+      justification: "Parse fetched HTML silently without opening visible tabs"
+    });
+  }catch(error){
+    console.log("Error: ", error);
+    throw error;
+    
+  }
+    console.log("end if ensureOffscreen");
+  }
+  console.log("out of ensureOffscreen");
 }
