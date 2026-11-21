@@ -1,7 +1,5 @@
 // Listen for the close request sent from inside blockerPopup.html
 window.addEventListener("message", (event) => {
-  // Verify the message came from the extension
-  if (event.origin !== chrome.runtime.getURL("").slice(0, -1)) return;
 
   if (event.data?.action === "closeFillerWarning") {
     const existingFrame = document.getElementById("ext-popup-frame");
@@ -27,7 +25,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
     // Send the payload to the iframe once loaded
     iframe.onload = () => {
-      iframe.contentWindow.postMessage(message.data, chrome.runtime.getURL(""));
+      iframe.contentWindow.postMessage(message.data, globalThis.crunchyRollBaseURL);
     };
 
     sendResponse(true);
