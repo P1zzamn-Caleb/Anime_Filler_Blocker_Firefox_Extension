@@ -3,7 +3,7 @@
   "description": "Blocks Filler Episodes",
   "version": "1.0",
   "manifest_version": 3,
-  "name": "Filler Blocker",
+  "icons": "FillerBlockerLogo.png",
   "background": {
     "service_worker": "fillerSearch.js"
   },
