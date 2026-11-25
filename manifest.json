@@ -11,7 +11,7 @@
   "host_permissions": ["https://*/*"],
   "content_scripts": [
     {
-      "matches": ["https://*/*"],
+      "matches": ["https://*.crunchyroll.com/*"],
       "js": ["fillerBlock.js"],
       "css": ["styles.css"]
     }
@@ -19,7 +19,7 @@
   "web_accessible_resources": [
     {
       "resources": ["blockerPopup.html"],
-      "matches": ["<all_urls>"]
+      "matches": ["https://*.crunchyroll.com/*"]
     }
   ]
 }
