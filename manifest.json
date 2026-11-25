@@ -15,7 +15,7 @@
     {
       "matches": ["https://*.crunchyroll.com/*"],
       "js": ["fillerBlock.js"],
-      "css": ["styles.css"]
+      "css": ["content.css"]
     }
   ],
   "web_accessible_resources": [
