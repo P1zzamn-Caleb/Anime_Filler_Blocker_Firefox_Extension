@@ -1,13 +1,12 @@
 // Listen for the close request sent from inside blockerPopup.html
 window.addEventListener("message", (event) => {
-
   if (event.data?.action === "closeFillerWarning") {
     const existingFrame = document.getElementById("ext-popup-frame");
     if (existingFrame) existingFrame.remove();
   }
 });
 
-
+// Shows Filler popup
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if(message.target != "fillerBlock") return;
 
@@ -18,8 +17,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     const iframe = document.createElement("iframe");
     iframe.id = "ext-popup-frame";
     iframe.src = chrome.runtime.getURL("blockerPopup.html");
-
-    
 
     document.body.appendChild(iframe);
 
@@ -32,5 +29,4 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }else{
     sendResponse(false);
   }
-
 });

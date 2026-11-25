@@ -2,11 +2,11 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-     background: black;
+     background: rgb(0, 234, 255);
 }
 
 .popup{
-  background-color: black;
+  background-color: blue;
   opacity: 0;
   position: fixed;
 
@@ -23,10 +23,6 @@ body {
   justify-content: center;
 }
 
-.popup.open {
-  opacity: 1;
-  z-index: 999;
-}
 
 #ext-popup-frame {
   position: fixed !important;
