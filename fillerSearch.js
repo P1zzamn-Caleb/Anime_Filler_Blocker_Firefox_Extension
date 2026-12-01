@@ -8,8 +8,8 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   }
 });
 
-// blocks filler by taking the results fomr getCrunchyrollData, passing 
-// them into fillerSearch, and using the results from fillerSearch to
+// calls popup to warn of filler by taking the results from getCrunchyrollData, 
+// passing them into fillerSearch, and using the results from fillerSearch to
 // decide whether or not to show the pop up
 async function fillerBlock(tabId) {
   //calls function to get data from crunchyroll website

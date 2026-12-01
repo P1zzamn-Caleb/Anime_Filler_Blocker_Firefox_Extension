@@ -14,7 +14,7 @@
   "content_scripts": [
     {
       "matches": ["https://*.crunchyroll.com/*"],
-      "js": ["fillerBlock.js"],
+      "js": ["fillerPopup.js"],
       "css": ["content.css"]
     }
   ],
