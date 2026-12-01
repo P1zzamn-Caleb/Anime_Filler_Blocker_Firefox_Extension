@@ -1,19 +1,109 @@
-body {
-    font-family: Arial, sans-serif;
-    width: 200px;
-    text-align: center;
-    margin: 20px;
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
 }
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #141519; /* Crunchyroll dark background */
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  border-top: 5px solid #f47521; /* Signature Crunchyroll orange accent bar */
+}
+
+
+/* Highlighted Episode Number Pill */
+#episode-display {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f47521;
+  background-color: rgba(244, 117, 33, 0.15);
+  border: 1px solid rgba(244, 117, 33, 0.4);
+  border-radius: 6px;
+}
+
+/* Warning Heading */
+.popup-inner h1 {
+  margin: 0 0 12px 0;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.4px;
+  color: white;
+}
+
+/* Warning Heading */
+.popup-inner h2 {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.4px;
+  color: white;
+}
+
 
 button {
-    background: #007bff;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    cursor: pointer;
-    margin-top: 10px;
+  justify-content: center;
+  align-items: center;
 }
 
-button:hover{
-    background: #0056b3;
+.popup{
+  background-color: white;
+  opacity: 0;
+  position: fixed;
+
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+
+  transition: all 0.3s ease-in-out;
+  z-index: -1;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-inner {
+  display: flex;
+  flex-direction: column; 
+  align-items: center;     
+  text-align: center;  
+}
+
+#closeFillerWarning {
+  margin-top: 16px;
+  padding: 12px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, #f47521, #ff5e00);
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(244, 117, 33, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+#closeFillerWarning:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(244, 117, 33, 0.5);
+  filter: brightness(1.06);
+}
+
+#closeFillerWarning:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(244, 117, 33, 0.3);
 }
