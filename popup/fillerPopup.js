@@ -16,7 +16,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
     const iframe = document.createElement("iframe");
     iframe.id = "ext-popup-frame";
-    iframe.src = chrome.runtime.getURL("blockerPopup.html");
+    iframe.src = chrome.runtime.getURL("/popup/blockerPopup.html");
 
     document.body.appendChild(iframe);
 

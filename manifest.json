@@ -7,20 +7,20 @@
     "128": "FillerBlockerLogo.png" 
   },
   "background": {
-    "service_worker": "fillerSearch.js"
+    "service_worker": "/background/fillerSearch.js"
   },
   "permissions": ["scripting", "tabs", "offscreen", "storage"],
   "host_permissions": ["https://*/*"],
   "content_scripts": [
     {
       "matches": ["https://*.crunchyroll.com/*"],
-      "js": ["fillerPopup.js"],
-      "css": ["content.css"]
+      "js": ["/popup/fillerPopup.js"],
+      "css": ["/CSS/content.css"]
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["blockerPopup.html"],
+      "resources": ["/popup/blockerPopup.html"],
       "matches": ["https://*.crunchyroll.com/*"]
     }
   ]

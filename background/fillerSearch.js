@@ -175,31 +175,31 @@ async function fillerSearch(episodeNumber, seriesName, episodeName){
 async function ensureOffscreen() {
   let creatingPromise = null;
 
-  // 1. Check if the document already exists
+  // Check if the document already exists
   const existingContexts = await chrome.runtime.getContexts({
     contextTypes: ["OFFSCREEN_DOCUMENT"],
-    documentUrls: [chrome.runtime.getURL("offscreen.html")]
+    documentUrls: [chrome.runtime.getURL("background/offscreen.html")]
   });
 
   if (existingContexts.length > 0) {
     return;
   }
 
-  // 2. If creation is already in progress, wait for it instead of creating a duplicate
+  // If creation is already in progress, wait for it instead of creating a duplicate
   if (creatingPromise) {
     await creatingPromise;
     return;
   }
 
-  // 3. Otherwise, start creating and lock the promise
+  // If creation not in progress, start creating and lock the promise
   try {
     creatingPromise = await chrome.offscreen.createDocument({
-      url: "offscreen.html",
+      url: "background/offscreen.html",
       reasons: ["DOM_PARSER"],
       justification: "Parse fetched HTML silently without opening visible tabs"
     });
   } finally {
-    // Always clear the lock when done (even if an error occurred)
+    // Clear the lock when done
     creatingPromise = null;
   }
 }
