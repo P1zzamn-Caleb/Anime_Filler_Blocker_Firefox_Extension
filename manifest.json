@@ -4,7 +4,7 @@
   "version": "1.0",
   "manifest_version": 3,
   "icons": { 
-    "128": "FillerBlockerLogo.png" 
+    "128": "/images/FillerBlockerLogo.png" 
   },
   "background": {
     "service_worker": "/background/fillerSearch.js"
