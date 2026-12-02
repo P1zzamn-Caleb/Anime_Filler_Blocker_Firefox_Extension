@@ -19,7 +19,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         sendResponse("Could not get episode type Error: ", err);
     });
 
-    return true; //so that chrome does not close the port before getting the data
+    //so that chrome does not close the port before getting the data
+    return true; 
   }
 
 
@@ -121,7 +122,8 @@ async function getEpisodeType(message){
       throw error;
     }
     
-
+    // returns episode type and episode, if the episode was not found 
+    // it passes back the episode number that was origionally passed into it
     return { episodeType, episode: episode ? episode?.textContent?.toString().trim() : targetText.toString() };
 }
 

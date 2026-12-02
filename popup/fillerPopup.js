@@ -12,21 +12,24 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if(message.action == "openWarning"){
 
+    // if iframe is already open, do nothing
     if (document.getElementById("ext-popup-frame")) return;
 
+    // create iframe
     const iframe = document.createElement("iframe");
     iframe.id = "ext-popup-frame";
     iframe.src = chrome.runtime.getURL("/popup/blockerPopup.html");
 
+    // insert iframe and Send the message to the iframe once loaded
     document.body.appendChild(iframe);
-
-    // Send the payload to the iframe once loaded
     iframe.onload = () => {
       iframe.contentWindow.postMessage(message.data, globalThis.crunchyRollBaseURL);
     };
 
-    sendResponse(true);
+    // send true if sent
+    sendResponse(true); 
   }else{
+    // send false if not sent
     sendResponse(false);
   }
 });
