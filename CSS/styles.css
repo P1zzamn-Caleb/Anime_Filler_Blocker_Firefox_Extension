@@ -6,6 +6,7 @@ html, body {
   overflow: hidden;
 }
 
+/* background to be displayed in filler warning popup */
 body {
   display: flex;
   justify-content: center;
@@ -17,7 +18,7 @@ body {
 }
 
 
-/* Highlighted Episode Number Pill */
+/* Highlighted Episode Number (in a pill shape) */
 #episode-display {
   display: inline-block;
   margin-top: 6px;
@@ -56,6 +57,7 @@ button {
   align-items: center;
 }
 
+/* sets up transition and formatting for popup*/
 .popup{
   background-color: white;
   opacity: 0;
