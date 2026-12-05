@@ -23,7 +23,7 @@ chrome.runtime.onInstalled.addListener(async () => {
 // Calls the function to decide whether or not to show the filler popup
 // every time a tab is updated or created
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  if (changeInfo.status === "complete" && tab.url && tab.url.startsWith("https://www.crunchyroll.com/watch/")) {
+  if (changeInfo.status === "complete" && tab.url && tab.url.startsWith("https://www.crunchyroll.com/")) {
     console.log("[BEEP BEEP]")
     fillerBlock(tabId);
   }

@@ -1,26 +1,33 @@
+
 {
   "name": "Filler Blocker",
   "description": "Blocks Filler Episodes",
   "version": "1.0",
   "manifest_version": 3,
-  "icons": { 
-    "128": "/images/FillerBlockerLogo.png" 
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "fillerblocker@example.com"
+    }
+  },
+  "icons": {
+    "128": "images/FillerBlockerLogo.png"
   },
   "background": {
-    "service_worker": "/background/fillerSearch.js"
+    "scripts": ["background/fillerSearch.js"]
   },
   "permissions": ["scripting", "tabs", "storage"],
-  "host_permissions": ["https://*/*"],
+  "host_permissions": ["https://*.crunchyroll.com/*"],
   "content_scripts": [
     {
       "matches": ["https://*.crunchyroll.com/*"],
-      "js": ["/popup/fillerPopup.js"],
-      "css": ["/CSS/content.css"]
+      "js": ["popup/fillerPopup.js"],
+      "css": ["CSS/content.css"],
+      "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["/popup/blockerPopup.html"],
+      "resources": ["popup/blockerPopup.html"],
       "matches": ["https://*.crunchyroll.com/*"]
     }
   ]
