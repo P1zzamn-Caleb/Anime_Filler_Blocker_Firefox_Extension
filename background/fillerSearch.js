@@ -174,7 +174,7 @@ async function fillerSearch(episodeNumber, seriesName){
       );
 
       if(receivedEpisode.episodeType?.trim() == "Filler"){
-        await chrome.storage.local.set({ fillerEpisode: receivedEpisode.episodeNumber });
+        await chrome.storage.local.set({ fillerEpisode: receivedEpisode.episodePopupDisplayNumber });
       }
         
     }
