@@ -57,7 +57,7 @@ button {
   align-items: center;
 }
 
-/* sets up transition and formatting for popup*/
+/* sets up transition and formatting for the filler popup */
 .popup{
   background-color: white;
   opacity: 0;
