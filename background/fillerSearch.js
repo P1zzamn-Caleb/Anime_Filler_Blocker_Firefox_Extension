@@ -188,34 +188,42 @@ async function getAnimeData(){
   const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
   const ANIME_DATA_URL = "https://P1zzamn-Caleb.github.io/Anime_Filler_Data_Scraper/anime_data.json";
 
+  // gets anime data from cache as well the last fetched date
   const { cachedAnimeData, lastFetched } = await chrome.storage.local.get([
     "cachedAnimeData",
     "lastFetched"
   ]);
 
+  // checks if the data needs to be renewed (is renewed if its been over a week)
   const now = Date.now();
   const isFresh = Array.isArray(cachedAnimeData) && cachedAnimeData.length > 0 && lastFetched && (now - lastFetched < ONE_WEEK_MS);
 
+  // returns pre cached data if it is fresh
   if (isFresh) {
     return cachedAnimeData;
   }
 
+  // if the data is old, fetch it from the github api
   try {
     const response = await fetch(ANIME_DATA_URL); 
     if(!response.ok) throw new Error(`HTTP error: ${response.status}`);
 
     const freshData = await response.json();
 
+     // set new data and new last fetched date in chrome cache
      if (Array.isArray(freshData) && freshData.length > 0) {
       await chrome.storage.local.set({
         cachedAnimeData: freshData,
         lastFetched: now
       });
+
+      // return new data
       return freshData;
     } 
   } catch (error) {
       console.error("Failed to fetch updated anime data:", error);
     }
 
+    // returns data from cache if there was an error getting new data
   return cachedAnimeData || [];
 }
