@@ -12,14 +12,14 @@ document.addEventListener("DOMContentLoaded", async() => {
 
   // Handles initial state
   // changes the episode numbers in the filler popup to the 
-  // numbers gotten from the filler website
+  // numbers gotten from the filler website/github api
   if (displayEl && data.fillerEpisode) {
     displayEl.textContent = data.fillerEpisode;
   }
 
   // Handles updates to state
   // changes the episode numbers in the filler popup to the 
-  // numbers gotten from the filler website
+  // numbers gotten from the filler website/github api
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === "local" && changes.fillerEpisode && displayEl) {
       displayEl.textContent = changes.fillerEpisode.newValue || "";

@@ -37,7 +37,7 @@ async function fillerBlock(tabId) {
   const { episodeNumber, episodeName, seriesName } = await getCrunchyrollData(tabId);
   console.log("[BEEP BEEP] Extracted data:", { episodeNumber, episodeName, seriesName });
 
-  // Searches a filler list API to see what type of episode it is
+  // Searches a filler list github API (which I'm hosting on github) to see what type of episode it is
   console.log("Searching for series:", seriesName);
   const isFiller = await fillerSearch(episodeNumber, seriesName, episodeName);
   console.log("Is filler?", isFiller);
@@ -141,8 +141,7 @@ async function getCrunchyrollData(tabId) {
 
 
 
-// searches for filler episodes using the animefiller list website
-// and an offscreen document
+// searches for filler episodes using the github API I'm hosting on github
 async function fillerSearch(episodeNumber, seriesName){
     let receivedEpisode = null;
     const animeData = await getAnimeData();
