@@ -143,101 +143,79 @@ async function getCrunchyrollData(tabId) {
 
 // searches for filler episodes using the animefiller list website
 // and an offscreen document
-async function fillerSearch(episodeNumber, seriesName, episodeName){
-    await ensureOffscreen();
-
-    const mainURL="https://www.animefillerlist.com/shows";
-    let episodeType = null;
-    let response = null;
-    const SeriesRes = await fetch(mainURL);
-    if (!SeriesRes.ok) throw new Error(`Main page error: ${SeriesRes.status}`);
-    const seriesHtml = await SeriesRes.text();
+async function fillerSearch(episodeNumber, seriesName){
+    let receivedEpisode = null;
+    const animeData = await getAnimeData();
     
     // returns null if seriesName does not exist
     if(seriesName == null){ return null; }
 
+    seriesName = seriesName.toLowerCase();
+
     // searches for episode number if it is defined
     if(episodeNumber != null){
 
-        // gets series link from the main website
-        response = await chrome.runtime.sendMessage({
-            target: "offscreen",
-            action: "extractLink",
-            html: seriesHtml,
-            linkText: seriesName,
-            baseUrl: mainURL
-        });
+      // Finds the match to the seriesName
+      let show = animeData?.find(
+        item => item.title.toLowerCase() === seriesName
+      );
 
-        // if series link is found, search for matching episode number and
-        // what it is classified as
-        if(response != null && response.url != null){
+      // If their is no exact match, it looks for extra parentheses
+      // as the seriesName on the website often has parentheses and the
+      // name in Japanese aterwards
+      if (!show) {
+          show = animeData?.find(item => 
+            item.title.toLowerCase().startsWith(seriesName + " (")
+          );
+      }
 
-            // gets Html Doc from the series website
-            const episodesRes = await fetch(response.url);
-            if (!episodesRes.ok) throw new Error(`Episode page error: ${SeriesRes.status}`);
-            const episodesHtml = await episodesRes.text();
+      receivedEpisode = show.episodeList.find(episode =>
+        episode.episodeNumber == episodeNumber
+      );
 
-            await ensureOffscreen();
-
-            // gets episode type if found by searching through the HTML doc
-            try{
-              episodeType = await chrome.runtime.sendMessage({
-                target: "offscreen",
-                action: "getEpisodeType",
-                html: episodesHtml,
-                linkText: episodeNumber.toString(),
-                baseUrl: response.url
-            });
-            }catch(error){
-              console.log("Error in getting epsiode type", error);
-            }
-
-            // sets the episode number in the HTML if it is filler
-           if(episodeType?.episodeType?.trim() == "Filler" && episodeType?.episode){
-              await chrome.storage.local.set({ fillerEpisode: episodeType.episode });
-           }
-        }
-        console.log("EpisodeType: ", episodeType);
+      if(receivedEpisode.episodeType?.trim() == "Filler"){
+        await chrome.storage.local.set({ fillerEpisode: receivedEpisode.episodeNumber });
+      }
+        
     }
 
     
     // returns true if filler, false otherwise
-    return (episodeType?.episodeType?.trim() == "Filler");
+    return (receivedEpisode.episodeType?.trim() == "Filler");
 }
 
-// Helper to ensure the hidden offscreen document is ready
-async function ensureOffscreen() {
-  // waits for offscreen document if it already exists 
-  // rather than creating a duplicate
-  if (creatingPromise) {
-    await creatingPromise;
-    return;
+async function getAnimeData(){
+  const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+  const ANIME_DATA_URL = "https://P1zzamn-Caleb.github.io/Anime_Filler_Data_Scraper/anime_data.json";
+
+  const { cachedAnimeData, lastFetched } = await chrome.storage.local.get([
+    "cachedAnimeData",
+    "lastFetched"
+  ]);
+
+  const now = Date.now();
+  const isFresh = Array.isArray(cachedAnimeData) && cachedAnimeData.length > 0 && lastFetched && (now - lastFetched < ONE_WEEK_MS);
+
+  if (isFresh) {
+    return cachedAnimeData;
   }
 
-  creatingPromise = (async() => {
-    try {
-      // Check if the document already exists
-      const existingContexts = await chrome.runtime.getContexts({
-        contextTypes: ["OFFSCREEN_DOCUMENT"],
-        documentUrls: [chrome.runtime.getURL("background/offscreen.html")]
-      });
+  try {
+    const response = await fetch(ANIME_DATA_URL); 
+    if(!response.ok) throw new Error(`HTTP error: ${response.status}`);
 
-      if (existingContexts.length > 0) {
-        return;
-      }  
+    const freshData = await response.json();
 
-      // starts creating the offscreen document and locks promise 
-      // if offscreen document does not already exist
-      await chrome.offscreen.createDocument({
-        url: "background/offscreen.html",
-        reasons: ["DOM_PARSER"],
-        justification: "Parse fetched HTML silently without opening visible tabs"
+     if (Array.isArray(freshData) && freshData.length > 0) {
+      await chrome.storage.local.set({
+        cachedAnimeData: freshData,
+        lastFetched: now
       });
-    } finally {
-      // Clear the lock when done
-      creatingPromise = null;
+      return freshData;
+    } 
+  } catch (error) {
+      console.error("Failed to fetch updated anime data:", error);
     }
-  })();
 
-  await creatingPromise;
+  return cachedAnimeData || [];
 }

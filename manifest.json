@@ -9,7 +9,7 @@
   "background": {
     "service_worker": "/background/fillerSearch.js"
   },
-  "permissions": ["scripting", "tabs", "offscreen", "storage"],
+  "permissions": ["scripting", "tabs", "storage"],
   "host_permissions": ["https://*/*"],
   "content_scripts": [
     {
