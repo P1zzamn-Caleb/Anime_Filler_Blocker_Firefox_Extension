@@ -65,6 +65,8 @@ README.md
 
 ## Author
 
+```md
 Created by Caleb Ellis.
 
-Episode classification data sourced from [Anime Filler List](https://www.animefillerlist.com/shows).</WritingBlock
+Episode classification data sourced from [Anime Filler List](https://www.animefillerlist.com/shows).
+```
