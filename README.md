@@ -57,7 +57,7 @@ README.md
 
 ## Other Versions
 
-- [Chrome Extension](link-to-chrome-repo)
+- [Chrome Extension](https://github.com/P1zzamn-Caleb/Anime_Filler_Blocker_Chrome_Extension/tree/main)
 
 ## Author
 
